@@ -50,16 +50,14 @@
 <!-- ============ OVERVIEW ============ -->
 <section id="overview">
   <h2>Overview</h2>
-  <p class="todo">[OVERVIEW TEXT — what the project is and how people use it]</p>
+  <p>I started this project because of a problem with surveys: people often share a survey link with others who are not the people being surveyed. The answers then come from the wrong people, which causes trouble for the researcher. This happens a lot in China. To keep a survey accurate and up to date, this project only lets participants open it in person, where they can be confirmed face to face. After scanning a code, each person gets a different set of actions, and only after finishing them can they open the survey. I want people to really be there and do the actions in front of others, so that filling in the survey feels as serious as putting a ballot in a ballot box.</p>
 
   <div class="links">
     <a class="primary" href="https://editor.p5js.org/stormyrain.liu/full/k7oCm-Kt5">Try it — phone</a>
     <a href="https://editor.p5js.org/stormyrain.liu/full/1Cg5botLO">Open the terminal</a>
   </div>
 
-  <div class="video">
-    <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Phone as a Key — video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-  </div>
+  <!-- VIDEO: add the embed here -->
 
   <div class="grid" style="margin-top:16px">
     <figure>
@@ -86,19 +84,19 @@
   <h2>Development</h2>
 
   <h3>Version 1 — one person, one phone</h3>
-  <p class="todo">[V1 TEXT]</p>
+  <p>The first version was one person and one phone. The phone gives a series of physical actions — shake, swipe, or press and hold — and only after completing them is the survey link unlocked. In testing, the tester felt that three actions were completed too quickly and did not create the feeling of unlocking, so I increased the sequence to five. The motion sensor request, which was easy to miss partway through, now happens once at the start.</p>
 
   <h3>Playtest 1</h3>
-  <p class="todo">[PLAYTEST 1 TEXT — what testing showed, what changed]</p>
+  <p>For Playtest 1, I added a terminal screen that shows a QR code, and tested it with five classmates. They did not realise the test was meant to be done one person at a time; they all took out their phones and scanned the code together, and only lined up after I corrected them. Scanning was unreliable, typing the code in by hand looked troublesome because the code was not highlighted, and in Safari a button was hidden behind the browser’s bottom toolbar. So I made it visible on the terminal that only one person can go at a time, made the code easier to see and type, fixed the layout for different phone screens, and made a long press move on by itself once it is held long enough.</p>
 
   <h3>Playtest 2</h3>
-  <p class="todo">[PLAYTEST 2 TEXT — what testing showed, what changed]</p>
+  <p>Playtest 2 took place at my final presentation. The class was split into three groups; mine had seven people, and one of them only watched. The test started right after my talk, with the terminal projected on the wall of a small room, so only the participants could see the code. Even though I said beforehand that people should scan one at a time, everyone scanned together, probably because the room was noisy. Six people scanned the code, but only three finished, because my presentation was near the end and we ran out of time. One tester rated feeling rushed 4 out of 5 with someone waiting and described it as “Nervous”. They also asked why a survey needs a lock when the person is already in the space. So I changed the system: now each phone gets a number when it scans, and the terminal calls people one by one, in order.</p>
 </section>
 
 <!-- ============ TECHNICAL ============ -->
 <section id="technical">
   <h2>Technical</h2>
-  <p class="todo">[TECHNICAL TEXT — how the phone and the terminal work together]</p>
+  <p>The project is two p5.js sketches: one runs on the terminal screen, and one runs on each participant’s phone. The terminal shows a code as a QR, which the phone reads with its camera, or the person types it in. Each phone then joins the terminal’s line and gets a number; the terminal calls people one by one, and only then does that phone give its five actions. The phone checks each action with its own touch and motion sensors, and when all five are done it tells the terminal and opens the survey, a Google Form.</p>
 
   <figure>
     <svg viewBox="0 0 880 420" role="img" aria-label="System diagram. The terminal, a p5.js sketch on a laptop, shows a code as a QR. Each phone, a p5.js sketch, reads the code and joins the terminal's line over PeerJS. The terminal calls one phone at a time. That phone checks five actions with its touch and motion sensors, tells the terminal it is done, and opens the survey, a Google Form.">
@@ -146,10 +144,10 @@
   </div>
 
   <h3>Tools</h3>
-  <p class="todo">[OPTIONAL — tools and methods you used to write the code]</p>
+  <p>I described each change in plain words, an AI assistant (Claude) wrote the p5.js code, and I tested it on my phone and on the laptop before keeping it. The decisions about what to change came from my playtest findings.</p>
 </section>
 
-<footer>Phone as a Key · Pinmo · 2026</footer>
+<footer>Phone as a Key · Pinmo · 2026<br>Text written by me in Chinese and translated with AI help.</footer>
 </main>
 </body>
 </html>
